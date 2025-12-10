@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="十二周年">
+    <meta name="theme-color" content="#0a0a1a">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+    <title>结婚十二周年 · 四季同行</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'ZCOOL XiaoWei', serif;
+            background: #0a0a1a;
+        }
+
+        .container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* 高端光晕效果 */
+        .container::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 0% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 40%),
+                        radial-gradient(ellipse at 100% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ========== 四季背景图片 ========== */
+        .season-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 5s ease;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .season-bg.active {
+            opacity: 1;
+        }
+
+        /* 冬天 - 海边温馨家园 - 冬季 */
+        .winter-bg {
+            background: 
+                linear-gradient(180deg, rgba(200, 220, 240, 0.3) 0%, rgba(180, 200, 220, 0.2) 50%, rgba(255, 255, 255, 0.15) 100%),
+                url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* 春天 - 海边温馨家园 - 春季 */
+        .spring-bg {
+            background: 
+                linear-gradient(180deg, rgba(135, 206, 235, 0.2) 0%, rgba(144, 238, 144, 0.15) 50%, rgba(100, 200, 150, 0.1) 100%),
+                url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* 夏天 - 海边温馨家园 - 夏季 */
+        .summer-bg {
+            background: 
+                linear-gradient(180deg, rgba(0, 191, 255, 0.15) 0%, rgba(64, 224, 208, 0.1) 50%, rgba(0, 150, 200, 0.1) 100%),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* 秋天 - 海边温馨家园 - 秋季 */
+        .autumn-bg {
+            background: 
+                linear-gradient(180deg, rgba(255, 180, 100, 0.2) 0%, rgba(255, 140, 0, 0.15) 50%, rgba(200, 100, 50, 0.1) 100%),
+                url('https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* ========== 季节元素容器 ========== */
+        .season-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* 雪花 */
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            opacity: 0;
+            animation: snowfall 12s linear infinite;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 雪人 */
+        .snowman {
+            position: fixed;
+            bottom: 22%;
+            right: 15%;
+            font-size: 80px;
+            z-index: 15;
+            opacity: 0;
+            transition: opacity 1s ease;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        .snowman.show { opacity: 1; }
+
+        /* 春天花朵 */
+        .spring-flower {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: flower-bloom 4s ease-out forwards;
+        }
+
+        @keyframes flower-bloom {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* 小草发芽 */
+        .grass-sprout {
+            position: fixed;
+            bottom: 20%;
+            font-size: 35px;
+            opacity: 0;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: all 1s ease;
+        }
+
+        .grass-sprout.grow {
+            opacity: 1;
+            transform: scaleY(1);
+        }
+
+        /* 流水效果 */
+        .water-stream {
+            position: fixed;
+            bottom: 25%;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(100, 200, 255, 0.4) 20%,
+                rgba(100, 200, 255, 0.6) 50%,
+                rgba(100, 200, 255, 0.4) 80%,
+                transparent 100%);
+            opacity: 0;
+            animation: water-flow 5s linear infinite;
+        }
+
+        .water-stream.show { opacity: 1; }
+
+        @keyframes water-flow {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+
+        /* 海鸥飞翔动画 */
+        @keyframes seagull-fly {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(50px, -15px); }
+            50% { transform: translate(100px, 5px); }
+            75% { transform: translate(50px, -10px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* 秋天果实 */
+        .autumn-fruit {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0;
+            animation: fruit-appear 1s ease-out forwards;
+        }
+
+        @keyframes fruit-appear {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ========== 天空层 ========== */
+        .sky-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* 太阳 - 右上角若隐若现效果 */
+        .sun {
+            position: fixed;
+            top: 8%;
+            right: 12%;
+            width: 45px;
+            height: 45px;
+            background: radial-gradient(circle, 
+                rgba(255, 250, 205, 0.9) 0%, 
+                rgba(255, 215, 0, 0.7) 30%, 
+                rgba(255, 165, 0, 0.4) 60%, 
+                transparent 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.3), 
+                0 0 40px rgba(255, 165, 0, 0.2);
+            z-index: 6;
+            opacity: 0;
+            transition: opacity 3s ease;
+            animation: sun-fade 12s ease-in-out infinite;
+        }
+
+        .sun.visible {
+            opacity: 0.6;
+        }
+
+        @keyframes sun-fade {
+            0%, 100% { opacity: 0.3; transform: scale(0.95); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .sun::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: sun-glow 4s ease-in-out infinite;
+        }
+
+        .sun::after {
+            display: none;
+        }
+
+        @keyframes sun-glow {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        /* 月亮 - 左上角若隐若现效果 */
+        .moon {
+            position: fixed;
+            top: 10%;
+            left: 15%;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 35% 35%, 
+                rgba(255, 254, 240, 0.9) 0%, 
+                rgba(255, 250, 205, 0.7) 40%, 
+                rgba(245, 245, 220, 0.4) 70%, 
+                transparent 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 15px rgba(255, 255, 224, 0.4), 
+                0 0 30px rgba(255, 255, 224, 0.2);
+            z-index: 6;
+            opacity: 0;
+            transition: opacity 3s ease;
+            animation: moon-fade 15s ease-in-out infinite;
+        }
+
+        .moon.visible {
+            opacity: 0.7;
+        }
+
+        @keyframes moon-fade {
+            0%, 100% { opacity: 0.2; transform: scale(0.95); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(180, 180, 180, 0.15);
+            border-radius: 50%;
+            top: 8px;
+            left: 10px;
+            box-shadow: 
+                12px 10px 0 4px rgba(180, 180, 180, 0.1),
+                5px 18px 0 2px rgba(180, 180, 180, 0.08);
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            background: radial-gradient(circle, rgba(255, 255, 224, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: moon-glow 5s ease-in-out infinite;
+        }
+
+        @keyframes moon-glow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.08); opacity: 0.5; }
+        }
+
+        /* 星星层 */
+        .stars-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 3s ease;
+        }
+
+        .stars-layer.show {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* 夜间遮罩 */
+        .night-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 50, 0);
+            pointer-events: none;
+            z-index: 3;
+            transition: background 3s ease;
+        }
+
+        .night-overlay.night {
+            background: rgba(10, 10, 50, 0.5);
+        }
+
+        /* ========== 日期计数器 - 高端玻璃效果 - 左上角 ========== */
+        .date-counter {
+            position: fixed;
+            top: 25px;
+            left: 35px;
+            z-index: 100;
+            text-align: left;
+            font-family: 'ZCOOL XiaoWei', serif;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 20px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            min-width: 280px;
+        }
+
+        .current-date {
+            font-size: 32px;
+            font-weight: bold;
+            color: #FFB6C1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-variant-numeric: tabular-nums;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .days-count {
+            font-size: 18px;
+            margin-top: 8px;
+            color: #FFC0CB;
+        }
+
+        .days-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF69B4;
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(255,105,180,0.5);
+            min-width: 120px;
+            text-align: left;
+            font-variant-numeric: tabular-nums;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ========== 地面/道路 - 更精致 ========== */
+        .ground {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 22%;
+            z-index: 20;
+        }
+
+        .road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(139, 115, 85, 0.9) 0%, 
+                rgba(160, 82, 45, 0.95) 30%, 
+                rgba(205, 133, 63, 0.95) 60%, 
+                rgba(222, 184, 135, 1) 100%);
+            box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .road::before {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(90deg, 
+                rgba(255, 215, 0, 0.8) 0px, rgba(255, 215, 0, 0.8) 50px, 
+                transparent 50px, transparent 100px);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .road::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                rgba(0, 0, 0, 0.1) 0%, 
+                transparent 10%, 
+                transparent 90%, 
+                rgba(0, 0, 0, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        /* ========== 人物 ========== */
+        .family-container {
+            position: fixed;
+            bottom: 24%;
+            left: 50px;
+            z-index: 50;
+            display: flex;
+            align-items: flex-end;
+            gap: 0;
+            transition: left 0.1s linear;
+            opacity: 1;
+        }
+
+        .family-container.walking .person {
+            animation: walk-motion 0.5s ease-in-out infinite;
+        }
+
+        @keyframes walk-motion {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+
+        .person {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 全身人物 - 成人 */
+        .adult-figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .adult-head {
+            font-size: 45px;
+            line-height: 1;
+        }
+
+        .adult-body {
+            font-size: 50px;
+            line-height: 1;
+            margin-top: -15px;
+        }
+
+        .adult-legs {
+            display: flex;
+            gap: 2px;
+            margin-top: -10px;
+        }
+
+        .leg {
+            width: 8px;
+            height: 35px;
+            background: linear-gradient(180deg, #4A4A4A 0%, #2D2D2D 100%);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .person.walking .leg:first-child {
+            animation: leg-walk-left 0.5s ease-in-out infinite;
+        }
+
+        .person.walking .leg:last-child {
+            animation: leg-walk-right 0.5s ease-in-out infinite;
+        }
+
+        @keyframes leg-walk-left {
+            0%, 100% { transform: rotate(-15deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        @keyframes leg-walk-right {
+            0%, 100% { transform: rotate(15deg); }
+            50% { transform: rotate(-15deg); }
+        }
+
+        /* 手拉手 */
+        .holding-hands {
+            font-size: 25px;
+            margin: 0 -5px;
+            align-self: center;
+            margin-bottom: 40px;
+        }
+
+        /* 孩子 */
+        .child-figure {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .child-figure.appear {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .child-head {
+            font-size: 30px;
+            line-height: 1;
+            transition: font-size 0.5s ease;
+        }
+
+        .child-body {
+            font-size: 25px;
+            line-height: 1;
+            margin-top: -8px;
+            transition: font-size 0.5s ease;
+        }
+
+        .child-legs {
+            display: flex;
+            gap: 2px;
+            margin-top: -5px;
+        }
+
+        .child-legs .leg {
+            width: 5px;
+            height: 20px;
+            transition: height 0.5s ease;
+        }
+
+        /* 孩子长大 */
+        .child-figure.grow-1 .child-head { font-size: 32px; }
+        .child-figure.grow-1 .child-body { font-size: 28px; }
+        .child-figure.grow-1 .child-legs .leg { height: 22px; }
+
+        .child-figure.grow-2 .child-head { font-size: 35px; }
+        .child-figure.grow-2 .child-body { font-size: 32px; }
+        .child-figure.grow-2 .child-legs .leg { height: 26px; }
+
+        .child-figure.grow-3 .child-head { font-size: 38px; }
+        .child-figure.grow-3 .child-body { font-size: 36px; }
+        .child-figure.grow-3 .child-legs .leg { height: 30px; }
+
+        /* ========== 大家庭围坐场景 ========== */
+        .big-family-scene {
+            position: fixed;
+            bottom: 24%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 55;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .big-family-scene.show {
+            opacity: 1;
+        }
+
+        /* 围坐布局 - 夫妻在中央 */
+        .family-circle {
+            position: relative;
+            width: 350px;
+            height: 200px;
+        }
+
+        .family-member {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: family-appear 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes family-appear {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .family-emoji {
+            font-size: 50px;
+        }
+
+        /* 夫妻在中央 */
+        .couple-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .couple-center .family-emoji {
+            font-size: 60px;
+        }
+
+        .couple-heart {
+            font-size: 30px;
+            animation: heart-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heart-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* 围坐的家人位置 */
+        .member-1 { left: 0; top: 20%; }
+        .member-2 { right: 0; top: 20%; }
+        .member-3 { left: 15%; bottom: 0; }
+        .member-4 { right: 15%; bottom: 0; }
+        .member-5 { left: 50%; top: 0; transform: translateX(-50%); }
+        .member-6 { left: 50%; bottom: -10%; transform: translateX(-50%); }
+
+        /* ========== 烟花效果 ========== */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 200;
+        }
+
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: firework-rise 1.8s ease-out forwards;
+        }
+
+        @keyframes firework-rise {
+            0% { 
+                transform: translateY(0) scale(1); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-450px) scale(0.5); 
+                opacity: 0.8;
+            }
+        }
+
+        /* 心形粒子 */
+        .heart-particle {
+            position: absolute;
+            font-size: 24px;
+            animation: heart-explode 2.5s ease-out forwards;
+        }
+
+        @keyframes heart-explode {
+            0% { 
+                transform: translate(0, 0) scale(0); 
+                opacity: 0;
+            }
+            20% {
+                transform: translate(var(--tx20), var(--ty20)) scale(1.3);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0.5); 
+                opacity: 0;
+            }
+        }
+
+        .firework-spark {
+            position: absolute;
+            font-size: 20px;
+            animation: spark-fly 2.5s ease-out forwards;
+        }
+
+        @keyframes spark-fly {
+            0% { 
+                transform: translate(0, 0) scale(0); 
+                opacity: 0;
+            }
+            20% {
+                transform: translate(var(--tx20), var(--ty20)) scale(1.2);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0.3); 
+                opacity: 0;
+            }
+        }
+
+        /* ========== 玫瑰花 - 高端发光效果 ========== */
+        .rose-gift {
+            position: fixed;
+            bottom: 40%;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            font-size: 120px;
+            z-index: 60;
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 0 30px rgba(255, 100, 100, 0.8))
+                    drop-shadow(0 0 60px rgba(255, 50, 50, 0.5));
+            animation: rose-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes rose-glow {
+            0%, 100% { filter: drop-shadow(0 0 30px rgba(255, 100, 100, 0.8)) drop-shadow(0 0 60px rgba(255, 50, 50, 0.5)); }
+            50% { filter: drop-shadow(0 0 50px rgba(255, 100, 100, 1)) drop-shadow(0 0 80px rgba(255, 50, 50, 0.7)); }
+        }
+
+        .rose-gift.show {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+
+        /* ========== 主标题 - 高端金色渐变 ========== */
+        .main-title {
+            position: fixed;
+            top: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .main-title.show {
+            opacity: 1;
+        }
+
+        .title-text {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 68px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #FF69B4 50%, #FFD700 75%, #FFA500 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: golden-shimmer 3s linear infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.5));
+            letter-spacing: 18px;
+        }
+
+        @keyframes golden-shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .subtitle-text {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 28px;
+            background: linear-gradient(90deg, #FFB6C1, #FF69B4, #FFB6C1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+            letter-spacing: 15px;
+            margin-top: 15px;
+        }
+
+        /* ========== 书本 - 高端皮革质感 ========== */
+        .book-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 80;
+            opacity: 0;
+            perspective: 2000px;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.5));
+        }
+
+        .book-container.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .book-container.move-left {
+            transform: translate(-80%, -50%) scale(0.7);
+        }
+
+        .book {
+            position: relative;
+            width: 850px;
+            height: 520px;
+            transform-style: preserve-3d;
+        }
+
+        .book-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                #2C1810 0%, 
+                #4A2C1A 15%, 
+                #6B3A20 30%, 
+                #8B4513 45%, 
+                #A0522D 50%, 
+                #8B4513 55%, 
+                #6B3A20 70%, 
+                #4A2C1A 85%, 
+                #2C1810 100%);
+            border-radius: 5px 15px 15px 5px;
+            box-shadow: 
+                inset 0 0 100px rgba(0, 0, 0, 0.5),
+                inset 0 2px 0 rgba(255, 255, 255, 0.1),
+                0 20px 60px rgba(0, 0, 0, 0.6);
+            transform-origin: left center;
+            transition: transform 1s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            backface-visibility: hidden;
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 3px 12px 12px 3px;
+            pointer-events: none;
+        }
+
+        .book-cover.open {
+            transform: rotateY(-160deg);
+        }
+
+        .book-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 68px;
+            font-weight: 600;
+            background: linear-gradient(180deg, 
+                #FFF8DC 0%, 
+                #FFD700 20%, 
+                #DAA520 40%, 
+                #B8860B 60%, 
+                #FFD700 80%, 
+                #FFF8DC 100%);
+            background-size: 100% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: golden-text-flow 3s ease-in-out infinite;
+            filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.8));
+            letter-spacing: 20px;
+            margin-bottom: 20px;
+        }
+
+        @keyframes golden-text-flow {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 0% 100%; }
+        }
+
+        .book-heart {
+            font-size: 50px;
+            margin: 20px 0;
+            animation: heart-pulse 1.5s ease-in-out infinite;
+        }
+
+        .book-subtitle {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 22px;
+            color: #FFEFD5;
+            letter-spacing: 5px;
+        }
+
+        .book-decoration {
+            position: absolute;
+            width: 75%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+        }
+
+        .book-decoration.top { top: 35px; }
+        .book-decoration.bottom { bottom: 35px; }
+
+        /* 书页 */
+        .book-pages {
+            position: absolute;
+            width: calc(100% - 25px);
+            height: calc(100% - 10px);
+            left: 20px;
+            top: 5px;
+            background: linear-gradient(to right, #FFF8DC, #FFFAF0);
+            border-radius: 0 10px 10px 0;
+            box-shadow: inset 0 0 25px rgba(139, 69, 19, 0.1);
+            display: flex;
+            padding: 25px 30px;
+        }
+
+        .book-pages::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 5%;
+            width: 1px;
+            height: 90%;
+            background: linear-gradient(to bottom, transparent, rgba(139, 69, 19, 0.2), transparent);
+        }
+
+        .page-left, .page-right {
+            flex: 1;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-left {
+            border-right: 1px solid rgba(139, 69, 19, 0.1);
+        }
+
+        .page-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 28px;
+            color: #C71585;
+            margin-bottom: 15px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .page-title.show { opacity: 1; }
+
+        .page-content {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 20px;
+            line-height: 2;
+            color: #8B4513;
+            flex: 1;
+        }
+
+        .quill-char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(5px);
+        }
+
+        .quill-char.written {
+            animation: quill-write 0.25s ease-out forwards;
+        }
+
+        @keyframes quill-write {
+            0% { opacity: 0; transform: translateY(5px) rotate(-2deg); }
+            100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+        }
+
+        .signature-area {
+            margin-top: auto;
+            text-align: right;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            padding-top: 10px;
+        }
+
+        .signature-area.show { opacity: 1; }
+
+        .signature-name {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 24px;
+            color: #C71585;
+        }
+
+        .signature-date {
+            font-family: 'ZCOOL XiaoWei', serif;
+            font-size: 14px;
+            color: #DB7093;
+            margin-top: 3px;
+        }
+
+        /* 鹅毛笔 */
+        .quill-pen {
+            position: fixed;
+            font-size: 32px;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transform: rotate(-45deg);
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.3));
+        }
+
+        .quill-pen.show { opacity: 1; }
+
+        /* ========== 照片 - 高端相框效果 ========== */
+        .photos-container {
+            position: fixed;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            z-index: 75;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .photos-container.show { opacity: 1; }
+
+        .photo-frame {
+            background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+            padding: 8px;
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border-radius: 4px;
+            transform: scale(0);
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.5), rgba(255, 105, 180, 0.5));
+            border-radius: 6px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-frame:hover::before {
+            opacity: 1;
+        }
+
+        .photo-frame.show {
+            transform: scale(1) rotate(var(--rotate, 0deg));
+        }
+
+        .photo-inner {
+            width: 140px;
+            height: 110px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 42px;
+            border-radius: 3px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 页面装饰 */
+        .page-decoration {
+            position: absolute;
+            font-size: 16px;
+            opacity: 0.2;
+        }
+
+        .page-decoration.tl { top: 5px; left: 5px; }
+        .page-decoration.tr { top: 5px; right: 5px; }
+        .page-decoration.bl { bottom: 5px; left: 5px; }
+        .page-decoration.br { bottom: 5px; right: 5px; }
+
+        /* 提示文字 - 高端玻璃效果 */
+        .hint-text {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 16px;
+            z-index: 1000;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 12px 28px;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(90deg, #FFB6C1, #FF69B4, #FFB6C1);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hint-shimmer 3s linear infinite;
+        }
+
+        @keyframes hint-shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* 省略号动画 */
+        .ellipsis {
+            display: inline-block;
+            animation: ellipsis-blink 1.5s infinite;
+        }
+
+        @keyframes ellipsis-blink {
+            0%, 20% { opacity: 0; }
+            40% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 四季背景 -->
+        <div class="season-bg winter-bg active" id="winterBg"></div>
+        <div class="season-bg spring-bg" id="springBg"></div>
+        <div class="season-bg summer-bg" id="summerBg"></div>
+        <div class="season-bg autumn-bg" id="autumnBg"></div>
+
+        <!-- 夜间遮罩 -->
+        <div class="night-overlay" id="nightOverlay"></div>
+
+        <!-- 星星层 -->
+        <div class="stars-layer" id="starsLayer"></div>
+
+        <!-- 天空层 -->
+        <div class="sky-layer">
+            <div class="sun" id="sun"></div>
+            <div class="moon" id="moon"></div>
+        </div>
+
+        <!-- 季节元素容器 -->
+        <div class="season-elements" id="seasonElements"></div>
+
+        <!-- 雪人 -->
+        <div class="snowman" id="snowman">⛄</div>
+
+        <!-- 烟花容器 -->
+        <div class="fireworks-container" id="fireworksContainer"></div>
+
+        <!-- 日期计数器 -->
+        <div class="date-counter">
+            <div class="current-date" id="currentDate">2013.12.12</div>
+            <div class="days-count">
+                已携手 <span class="days-number" id="daysNumber">     0</span> 天
+            </div>
+        </div>
+
+        <!-- 地面 -->
+        <div class="ground">
+            <div class="road"></div>
+        </div>
+
+        <!-- 家庭人物 - 一开始就出现 -->
+        <div class="family-container" id="familyContainer">
+            <!-- 丈夫 -->
+            <div class="person walking" id="husband">
+                <div class="adult-figure">
+                    <div class="adult-head">👨</div>
+                    <div class="adult-body">👔</div>
+                    <div class="adult-legs">
+                        <div class="leg"></div>
+                        <div class="leg"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 手拉手 -->
+            <div class="holding-hands">💕</div>
+            
+            <!-- 妻子 -->
+            <div class="person walking" id="wife">
+                <div class="adult-figure">
+                    <div class="adult-head">👩</div>
+                    <div class="adult-body">👗</div>
+                    <div class="adult-legs">
+                        <div class="leg" style="background: linear-gradient(180deg, #8B4513 0%, #654321 100%);"></div>
+                        <div class="leg" style="background: linear-gradient(180deg, #8B4513 0%, #654321 100%);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第一个小女孩（大宝） -->
+            <div class="child-figure" id="child1">
+                <div class="child-head">👧</div>
+                <div class="child-body">👚</div>
+                <div class="child-legs">
+                    <div class="leg" style="background: linear-gradient(180deg, #FF69B4 0%, #FF1493 100%);"></div>
+                    <div class="leg" style="background: linear-gradient(180deg, #FF69B4 0%, #FF1493 100%);"></div>
+                </div>
+            </div>
+
+            <!-- 第二个小女孩（小宝） -->
+            <div class="child-figure" id="child2">
+                <div class="child-head">👧</div>
+                <div class="child-body">👗</div>
+                <div class="child-legs">
+                    <div class="leg" style="background: linear-gradient(180deg, #DDA0DD 0%, #BA55D3 100%);"></div>
+                    <div class="leg" style="background: linear-gradient(180deg, #DDA0DD 0%, #BA55D3 100%);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 大家庭围坐场景 - 夫妻在中央 -->
+        <div class="big-family-scene" id="bigFamilyScene">
+            <div class="family-circle">
+                <!-- 夫妻在中央 -->
+                <div class="couple-center">
+                    <div class="family-emoji">👨</div>
+                    <div class="couple-heart">💕</div>
+                    <div class="family-emoji">👩</div>
+                </div>
+                
+                <!-- 围坐的家人 - 无标签 -->
+                <div class="family-member member-1" style="animation-delay: 0.2s;">
+                    <div class="family-emoji">👴</div>
+                </div>
+                <div class="family-member member-2" style="animation-delay: 0.4s;">
+                    <div class="family-emoji">👵</div>
+                </div>
+                <div class="family-member member-3" style="animation-delay: 0.6s;">
+                    <div class="family-emoji">👧</div>
+                </div>
+                <div class="family-member member-4" style="animation-delay: 0.8s;">
+                    <div class="family-emoji">👧</div>
+                </div>
+                <div class="family-member member-5" style="animation-delay: 1s;">
+                    <div class="family-emoji">👨‍🦳</div>
+                </div>
+                <div class="family-member member-6" style="animation-delay: 1.2s;">
+                    <div class="family-emoji">👩‍🦳</div>
+                </div>
+            </div>
+            <div style="margin-top: 20px; font-family: 'ZCOOL XiaoWei', serif; font-size: 20px; color: #FF69B4; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">
+                见证幸福 · 一家人在一起
+            </div>
+        </div>
+
+        <!-- 玫瑰花 -->
+        <div class="rose-gift" id="roseGift">🌹</div>
+
+        <!-- 主标题 -->
+        <div class="main-title" id="mainTitle">
+            <div class="title-text">💕 结婚十二周年 💕</div>
+            <div class="subtitle-text">一纪轮回 · 爱意如初</div>
+        </div>
+
+        <!-- 书本 -->
+        <div class="book-container" id="bookContainer">
+            <div class="book">
+                <div class="book-cover" id="bookCover">
+                    <div class="book-decoration top"></div>
+                    <div class="book-title">天赐英缘</div>
+                    <div class="book-heart">💕</div>
+                    <div class="book-subtitle">十二周年纪念</div>
+                    <div class="book-decoration bottom"></div>
+                </div>
+                <div class="book-pages">
+                    <div class="page-decoration tl">🌸</div>
+                    <div class="page-decoration tr">🌸</div>
+                    <div class="page-decoration bl">🌸</div>
+                    <div class="page-decoration br">🌸</div>
+                    <div class="page-left">
+                        <div class="page-title" id="pageTitle">致我最爱的你</div>
+                        <div class="page-content" id="pageContentLeft"></div>
+                    </div>
+                    <div class="page-right">
+                        <div class="page-content" id="pageContentRight"></div>
+                        <div class="signature-area" id="signatureArea">
+                            <div class="signature-name">—— 龙先生</div>
+                            <div class="signature-date">2025年12月12日</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 照片 -->
+        <div class="photos-container" id="photosContainer">
+            <div class="photo-frame" id="photo1" style="--rotate: -4deg;">
+                <div class="photo-inner" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">💑</div>
+            </div>
+            <div class="photo-frame" id="photo2" style="--rotate: 3deg;">
+                <div class="photo-inner" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">👨‍👩‍👧‍👦</div>
+            </div>
+            <div class="photo-frame" id="photo3" style="--rotate: -2deg;">
+                <div class="photo-inner" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">🏠</div>
+            </div>
+        </div>
+
+        <!-- 鹅毛笔 -->
+        <div class="quill-pen" id="quillPen">🪶</div>
+
+        <div class="hint-text" id="hint">✨ 时光之旅开始...</div>
+    </div>
+
+    <script>
+        // 文案
+        const loveMessageLeft = `这一年，我知道你很难。
+换了工作，跨了行业，
+面对全新的挑战，
+你为了这个家
+付出了太多太多。
+我看在眼里，疼在心里。`;
+
+        const loveMessageRight = `谢谢你的坚韧与勇敢，
+也谢谢你哪怕再累，
+回家面对我和孩子时
+依然那么温柔耐心。
+
+十二周年快乐，
+未来的路，
+换我多背你一程。`;
+
+        // 重要日期
+        const startDate = new Date('2013-12-12');
+        const firstChildDate = new Date('2014-12-27');
+        const secondChildDate = new Date('2019-11-12');
+        const endDate = new Date('2025-12-12');
+
+        // 日夜状态 - 改为随机交替显示
+        let currentCelestial = 'sun'; // 'sun' 或 'moon'
+        let celestialTimer = null;
+
+        // 创建星星
+        function createStars() {
+            const container = document.getElementById('starsLayer');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 50 + '%';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // 太阳月亮交替显示 - 若隐若现，不同时出现
+        function toggleCelestial() {
+            const sun = document.getElementById('sun');
+            const moon = document.getElementById('moon');
+            const nightOverlay = document.getElementById('nightOverlay');
+            const starsLayer = document.getElementById('starsLayer');
+
+            if (currentCelestial === 'sun') {
+                // 显示太阳，隐藏月亮
+                sun.classList.add('visible');
+                moon.classList.remove('visible');
+                nightOverlay.classList.remove('night');
+                starsLayer.classList.remove('show');
+            } else {
+                // 显示月亮，隐藏太阳
+                moon.classList.add('visible');
+                sun.classList.remove('visible');
+                nightOverlay.classList.add('night');
+                starsLayer.classList.add('show');
+            }
+        }
+
+        // 随机切换太阳/月亮
+        function startCelestialCycle() {
+            // 初始显示太阳
+            currentCelestial = 'sun';
+            toggleCelestial();
+
+            // 随机间隔切换 - 太阳时间长，月亮时间短
+            function scheduleNext() {
+                // 太阳显示12-20秒，月亮显示5-8秒
+                const delay = currentCelestial === 'sun' 
+                    ? 12000 + Math.random() * 8000  // 太阳：12-20秒
+                    : 5000 + Math.random() * 3000;  // 月亮：5-8秒
+                    
+                celestialTimer = setTimeout(() => {
+                    // 先淡出当前
+                    const sun = document.getElementById('sun');
+                    const moon = document.getElementById('moon');
+                    sun.classList.remove('visible');
+                    moon.classList.remove('visible');
+                    
+                    // 等待淡出后切换
+                    setTimeout(() => {
+                        currentCelestial = currentCelestial === 'sun' ? 'moon' : 'sun';
+                        toggleCelestial();
+                        scheduleNext();
+                    }, 3000);
+                }, delay);
+            }
+            
+            scheduleNext();
+        }
+
+        // 季节配置
+        const seasons = ['winter', 'spring', 'summer', 'autumn'];
+        let currentSeasonIndex = 0;
+        let seasonChangeSpeed = 6000; // 加快季节变化 - 6秒
+
+        // 清除季节元素 - 确保完全清除
+        function clearSeasonElements() {
+            const container = document.getElementById('seasonElements');
+            container.innerHTML = '';
+            // 隐藏雪人（只在冬天显示）
+            document.getElementById('snowman').classList.remove('show');
+        }
+
+        // 创建冬天元素 - 雪花和雪人
+        function createWinterElements() {
+            clearSeasonElements();
+            const container = document.getElementById('seasonElements');
+            
+            // 只在冬天创建雪花
+            const snowflakes = ['❄️', '❅', '❆', '✻', '✼'];
+            for (let i = 0; i < 40; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.fontSize = (15 + Math.random() * 20) + 'px';
+                flake.style.animationDelay = Math.random() * 12 + 's';
+                flake.style.animationDuration = (10 + Math.random() * 8) + 's';
+                container.appendChild(flake);
+            }
+            
+            // 只在冬天显示雪人
+            document.getElementById('snowman').classList.add('show');
+        }
+
+        // 创建春天元素
+        function createSpringElements() {
+            clearSeasonElements();
+            const container = document.getElementById('seasonElements');
+            
+            const flowers = ['🌸', '🌷', '🌻', '🌼', '🌺', '💐', '🌹'];
+            for (let i = 0; i < 25; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'spring-flower';
+                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.bottom = (18 + Math.random() * 15) + '%';
+                flower.style.animationDelay = (i * 0.15) + 's';
+                container.appendChild(flower);
+            }
+            
+            const grasses = ['🌱', '🌿', '☘️', '🍀'];
+            for (let i = 0; i < 15; i++) {
+                const grass = document.createElement('div');
+                grass.className = 'grass-sprout';
+                grass.textContent = grasses[Math.floor(Math.random() * grasses.length)];
+                grass.style.left = (5 + Math.random() * 90) + '%';
+                grass.style.bottom = (20 + Math.random() * 3) + '%';
+                container.appendChild(grass);
+                setTimeout(() => grass.classList.add('grow'), i * 80);
+            }
+        }
+
+        // 创建夏天元素
+        function createSummerElements() {
+            clearSeasonElements();
+            const container = document.getElementById('seasonElements');
+            
+            const trees = ['🌴', '🌳', '🌲', '🌿'];
+            for (let i = 0; i < 12; i++) {
+                const tree = document.createElement('div');
+                tree.style.position = 'absolute';
+                tree.style.fontSize = (40 + Math.random() * 30) + 'px';
+                tree.style.bottom = (20 + Math.random() * 8) + '%';
+                tree.style.left = (Math.random() * 100) + '%';
+                tree.textContent = trees[Math.floor(Math.random() * trees.length)];
+                container.appendChild(tree);
+            }
+            
+            // 海鸥飞翔
+            const seagulls = ['🕊️'];
+            for (let i = 0; i < 3; i++) {
+                const bird = document.createElement('div');
+                bird.style.position = 'absolute';
+                bird.style.fontSize = '25px';
+                bird.style.top = (10 + Math.random() * 20) + '%';
+                bird.style.left = (Math.random() * 80) + '%';
+                bird.textContent = seagulls[0];
+                bird.style.animation = `seagull-fly ${8 + Math.random() * 4}s ease-in-out infinite`;
+                bird.style.animationDelay = (Math.random() * 3) + 's';
+                container.appendChild(bird);
+            }
+            
+            const water = document.createElement('div');
+            water.className = 'water-stream';
+            container.appendChild(water);
+            setTimeout(() => water.classList.add('show'), 800);
+        }
+
+        // 创建秋天元素
+        function createAutumnElements() {
+            clearSeasonElements();
+            const container = document.getElementById('seasonElements');
+            
+            const fruits = ['🍎', '🍐', '🍊', '🍇', '🎃', '🌽', '🥜'];
+            for (let i = 0; i < 15; i++) {
+                const fruit = document.createElement('div');
+                fruit.className = 'autumn-fruit';
+                fruit.textContent = fruits[Math.floor(Math.random() * fruits.length)];
+                fruit.style.bottom = (22 + Math.random() * 20) + '%';
+                fruit.style.left = (Math.random() * 100) + '%';
+                fruit.style.animationDelay = (i * 0.15) + 's';
+                container.appendChild(fruit);
+            }
+            
+            for (let i = 0; i < 8; i++) {
+                const wheat = document.createElement('div');
+                wheat.style.position = 'absolute';
+                wheat.style.fontSize = '35px';
+                wheat.style.bottom = (20 + Math.random() * 5) + '%';
+                wheat.style.left = (Math.random() * 100) + '%';
+                wheat.textContent = '🌾';
+                container.appendChild(wheat);
+            }
+        }
+
+        // 切换季节
+        function switchSeason(index) {
+            seasons.forEach(s => {
+                document.getElementById(s + 'Bg').classList.remove('active');
+            });
+
+            document.getElementById(seasons[index] + 'Bg').classList.add('active');
+            
+            switch(seasons[index]) {
+                case 'winter':
+                    createWinterElements();
+                    break;
+                case 'spring':
+                    createSpringElements();
+                    break;
+                case 'summer':
+                    createSummerElements();
+                    break;
+                case 'autumn':
+                    createAutumnElements();
+                    break;
+            }
+            
+            currentSeasonIndex = index;
+        }
+
+        // 获取季节索引
+        function getSeasonIndex(month) {
+            if (month >= 3 && month <= 5) return 1;
+            if (month >= 6 && month <= 8) return 2;
+            if (month >= 9 && month <= 11) return 3;
+            return 0;
+        }
+
+        // 更新日期显示 - 固定格式防止抖动
+        function updateDateDisplay(dateStr, days) {
+            document.getElementById('currentDate').textContent = dateStr;
+            document.getElementById('daysNumber').textContent = String(days).padStart(6, ' ');
+        }
+
+        // 家庭走路
+        let familyPosition = 50;
+        let isWalking = false;
+
+        function startFamilyWalk() {
+            const family = document.getElementById('familyContainer');
+            family.classList.add('walking');
+            isWalking = true;
+        }
+
+        function stopFamilyWalk() {
+            const family = document.getElementById('familyContainer');
+            family.classList.remove('walking');
+            isWalking = false;
+        }
+
+        function updateFamilyPosition() {
+            if (isWalking) {
+                familyPosition += 1.2;
+                document.getElementById('familyContainer').style.left = familyPosition + 'px';
+            }
+        }
+
+        // ========== 心形烟花效果 ==========
+        function createHeartFirework(x, y) {
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#FF69B4', '#FFD700', '#FF6347', '#FF1493', '#FF69B4'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // 创建上升的烟花
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = x + 'px';
+            firework.style.bottom = '0';
+            firework.style.background = color;
+            firework.style.boxShadow = `0 0 15px ${color}`;
+            container.appendChild(firework);
+            
+            // 爆炸效果 - 心形
+            setTimeout(() => {
+                firework.remove();
+                createHeartExplosion(x, window.innerHeight - 450, color);
+            }, 1800);
+        }
+
+        function createHeartExplosion(x, y, baseColor) {
+            const container = document.getElementById('fireworksContainer');
+            
+            // 心形粒子
+            const heartEmojis = ['💕', '❤️', '💗', '💖', '💝', '💓', '💞'];
+            const sparkEmojis = ['✨', '⭐', '💫', '🌟'];
+            
+            // 心形排列
+            for (let i = 0; i < 20; i++) {
+                const angle = (i / 20) * Math.PI * 2;
+                const velocity = 100 + Math.random() * 60;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                const tx20 = tx * 0.3;
+                const ty20 = ty * 0.3;
+                
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.setProperty('--tx20', tx20 + 'px');
+                heart.style.setProperty('--ty20', ty20 + 'px');
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2500);
+            }
+            
+            // 添加闪烁火花
+            for (let i = 0; i < 15; i++) {
+                const angle = (i / 15) * Math.PI * 2;
+                const velocity = 80 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                const tx20 = tx * 0.3;
+                const ty20 = ty * 0.3;
+                
+                const spark = document.createElement('div');
+                spark.className = 'firework-spark';
+                spark.textContent = sparkEmojis[Math.floor(Math.random() * sparkEmojis.length)];
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.setProperty('--tx', tx + 'px');
+                spark.style.setProperty('--ty', ty + 'px');
+                spark.style.setProperty('--tx20', tx20 + 'px');
+                spark.style.setProperty('--ty20', ty20 + 'px');
+                container.appendChild(spark);
+                
+                setTimeout(() => spark.remove(), 2500);
+            }
+        }
+
+        function launchHeartFireworks(duration = 10000) {
+            const startTime = Date.now();
+            
+            function launch() {
+                if (Date.now() - startTime < duration) {
+                    const x = 100 + Math.random() * (window.innerWidth - 200);
+                    createHeartFirework(x, 0);
+                    setTimeout(launch, 400 + Math.random() * 600);
+                }
+            }
+            
+            launch();
+        }
+
+        // 主动画流程
+        async function startAnimation() {
+            createStars();
+            
+            // 启动太阳月亮交替显示
+            startCelestialCycle();
+
+            // 从冬天开始
+            switchSeason(0);
+            await new Promise(r => setTimeout(r, 2000));
+
+            // 人物一开始就出现，开始走路
+            updateHint('👨‍👩‍👧‍👦 携手同行，穿越四季...');
+            startFamilyWalk();
+
+            // 定义关键日期节点
+            const keyDates = [
+                { date: new Date('2013-12-12'), days: 0, event: 'start' },
+                { date: new Date('2014-06-01'), days: 171, event: null },
+                { date: new Date('2014-12-27'), days: 380, event: 'child1' },
+                { date: new Date('2015-06-01'), days: 536, event: null },
+                { date: new Date('2016-06-01'), days: 902, event: null },
+                { date: new Date('2017-06-01'), days: 1267, event: null },
+                { date: new Date('2018-06-01'), days: 1632, event: null },
+                { date: new Date('2019-06-01'), days: 1997, event: null },
+                { date: new Date('2019-11-12'), days: 2161, event: 'child2' },
+                { date: new Date('2020-06-01'), days: 2363, event: null },
+                { date: new Date('2021-06-01'), days: 2728, event: null },
+                { date: new Date('2022-06-01'), days: 3093, event: null },
+                { date: new Date('2023-06-01'), days: 3458, event: null },
+                { date: new Date('2024-06-01'), days: 3824, event: null },
+                { date: new Date('2025-12-12'), days: 4383, event: 'end' }
+            ];
+
+            let lastSeasonIndex = 0;
+            let seasonTimer = null;
+
+            // 启动持续的季节变化
+            function startSeasonCycle() {
+                seasonTimer = setInterval(() => {
+                    const nextSeason = (currentSeasonIndex + 1) % 4;
+                    switchSeason(nextSeason);
+                }, seasonChangeSpeed);
+            }
+
+            startSeasonCycle();
+
+            // 跳跃式日期变化
+            for (let i = 0; i < keyDates.length; i++) {
+                const keyDate = keyDates[i];
+                const dateStr = `${keyDate.date.getFullYear()}.${String(keyDate.date.getMonth() + 1).padStart(2, '0')}.${String(keyDate.date.getDate()).padStart(2, '0')}`;
+                
+                updateDateDisplay(dateStr, keyDate.days);
+                updateFamilyPosition();
+
+                // 第一个小女孩出现 (2014.12.27)
+                if (keyDate.event === 'child1') {
+                    document.getElementById('child1').classList.add('appear');
+                    updateHint('👧 2014.12.27 大宝出生啦！');
+                    await new Promise(r => setTimeout(r, 2500)); // 停留2.5秒
+                }
+
+                // 第二个小女孩出现 (2019.11.12)
+                if (keyDate.event === 'child2') {
+                    document.getElementById('child2').classList.add('appear');
+                    // 大宝长大
+                    const child1 = document.getElementById('child1');
+                    child1.classList.add('grow-2');
+                    updateHint('👧 2019.11.12 小宝出生啦！');
+                    await new Promise(r => setTimeout(r, 2500)); // 停留2.5秒
+                }
+
+                // 孩子成长
+                if (keyDate.days > 380) {
+                    const child1 = document.getElementById('child1');
+                    const child1Age = (keyDate.date - firstChildDate) / (1000 * 60 * 60 * 24 * 365);
+                    if (child1Age > 3 && !child1.classList.contains('grow-1') && !child1.classList.contains('grow-2') && !child1.classList.contains('grow-3')) {
+                        child1.classList.add('grow-1');
+                    }
+                    if (child1Age > 6 && !child1.classList.contains('grow-2') && !child1.classList.contains('grow-3')) {
+                        child1.classList.remove('grow-1');
+                        child1.classList.add('grow-2');
+                    }
+                    if (child1Age > 9 && !child1.classList.contains('grow-3')) {
+                        child1.classList.remove('grow-2');
+                        child1.classList.add('grow-3');
+                    }
+                }
+
+                if (keyDate.days > 2161) {
+                    const child2 = document.getElementById('child2');
+                    const child2Age = (keyDate.date - secondChildDate) / (1000 * 60 * 60 * 24 * 365);
+                    if (child2Age > 2 && !child2.classList.contains('grow-1') && !child2.classList.contains('grow-2')) {
+                        child2.classList.add('grow-1');
+                    }
+                    if (child2Age > 4 && !child2.classList.contains('grow-2')) {
+                        child2.classList.remove('grow-1');
+                        child2.classList.add('grow-2');
+                    }
+                }
+
+                // 到达2025.12.12时停止时间
+                if (keyDate.event === 'end') {
+                    break;
+                }
+
+                // 正常节点等待时间
+                await new Promise(r => setTimeout(r, 800));
+            }
+
+            stopFamilyWalk();
+            
+            // 停止季节变化，但保持当前季节
+            clearInterval(seasonTimer);
+            
+            await new Promise(r => setTimeout(r, 1000));
+
+            // 显示大家庭围坐场景
+            updateHint('👨‍👩‍👧‍👦 幸福的一家人...');
+            document.getElementById('familyContainer').style.transition = 'opacity 1s ease';
+            document.getElementById('familyContainer').style.opacity = '0';
+            
+            await new Promise(r => setTimeout(r, 800));
+            document.getElementById('bigFamilyScene').classList.add('show');
+            await new Promise(r => setTimeout(r, 2500));
+
+            // 玫瑰花
+            updateHint('🌹 献上一朵玫瑰...');
+            document.getElementById('roseGift').classList.add('show');
+            await new Promise(r => setTimeout(r, 2500));
+            document.getElementById('roseGift').classList.remove('show');
+
+            // 主标题
+            document.getElementById('mainTitle').classList.add('show');
+            await new Promise(r => setTimeout(r, 2000));
+
+            // 书本
+            updateHint('📖 打开我们的故事...');
+            document.getElementById('bigFamilyScene').style.transition = 'opacity 1s ease';
+            document.getElementById('bigFamilyScene').style.opacity = '0';
+            
+            await new Promise(r => setTimeout(r, 800));
+            document.getElementById('bookContainer').classList.add('show');
+            await new Promise(r => setTimeout(r, 1200));
+
+            document.getElementById('bookCover').classList.add('open');
+            await new Promise(r => setTimeout(r, 1200));
+
+            document.getElementById('pageTitle').classList.add('show');
+            await new Promise(r => setTimeout(r, 500));
+
+            updateHint('🪶 执笔写下心声...');
+            
+            // 文字书写过程中时间停留在2025.12.12
+            await quillWriteEffect(loveMessageLeft, document.getElementById('pageContentLeft'));
+            await new Promise(r => setTimeout(r, 300));
+            await quillWriteEffect(loveMessageRight, document.getElementById('pageContentRight'));
+
+            document.getElementById('signatureArea').classList.add('show');
+            await new Promise(r => setTimeout(r, 1000));
+
+            // 照片
+            updateHint('📸 美好回忆...');
+            document.getElementById('bookContainer').classList.add('move-left');
+            await new Promise(r => setTimeout(r, 800));
+
+            document.getElementById('photosContainer').classList.add('show');
+            ['photo1', 'photo2', 'photo3'].forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('show');
+                }, index * 400);
+            });
+
+            await new Promise(r => setTimeout(r, 2000));
+
+            // 放心形烟花庆祝！
+            updateHint('💕 十二周年快乐！💕');
+            launchHeartFireworks(12000);
+
+            await new Promise(r => setTimeout(r, 3000));
+
+            // 重新启动季节变化
+            startSeasonCycle();
+
+            // 时间继续往后变化，直到10000年
+            let currentDays = 4383;
+            let currentYear = 2025;
+            
+            const futureInterval = setInterval(() => {
+                currentDays += Math.floor(Math.random() * 365) + 100; // 跳跃式增加
+                currentYear = Math.floor(currentDays / 365) + 2013;
+                
+                if (currentYear >= 10000) {
+                    clearInterval(futureInterval);
+                    document.getElementById('currentDate').innerHTML = '∞ <span class="ellipsis">...</span>';
+                    document.getElementById('daysNumber').innerHTML = '∞ <span class="ellipsis">...</span>';
+                    updateHint('💕 爱你，直到永远... 💕');
+                } else {
+                    const dateStr = `${currentYear}.12.12`;
+                    updateDateDisplay(dateStr, currentDays);
+                }
+            }, 500);
+
+            await new Promise(r => setTimeout(r, 15000));
+            updateHint('💕 十二年，感谢有你，未来继续... 💕');
+        }
+
+        // 鹅毛笔书写效果
+        function quillWriteEffect(text, element) {
+            return new Promise((resolve) => {
+                const quillPen = document.getElementById('quillPen');
+                element.innerHTML = '';
+                quillPen.classList.add('show');
+                
+                let i = 0;
+                const speed = 45;
+
+                const write = () => {
+                    if (i < text.length) {
+                        const char = text.charAt(i);
+                        
+                        if (char === '\n') {
+                            element.innerHTML += '<br>';
+                        } else {
+                            const span = document.createElement('span');
+                            span.className = 'quill-char';
+                            span.textContent = char;
+                            element.appendChild(span);
+                            
+                            const rect = span.getBoundingClientRect();
+                            quillPen.style.left = (rect.left + rect.width) + 'px';
+                            quillPen.style.top = (rect.top - 18) + 'px';
+                            
+                            requestAnimationFrame(() => {
+                                span.classList.add('written');
+                            });
+                        }
+                        
+                        i++;
+                        const pauseChars = ['，', '。', '！', '？', '\n'];
+                        const delay = pauseChars.includes(char) ? speed * 2.5 : speed;
+                        setTimeout(write, delay);
+                    } else {
+                        quillPen.classList.remove('show');
+                        resolve();
+                    }
+                };
+                
+                write();
+            });
+        }
+
+        function updateHint(text) {
+            document.getElementById('hint').textContent = text;
+        }
+
+        window.onload = startAnimation;
+    </script>
+</body>
+</html>
